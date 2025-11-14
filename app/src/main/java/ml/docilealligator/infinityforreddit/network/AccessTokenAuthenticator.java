@@ -1,5 +1,6 @@
 package ml.docilealligator.infinityforreddit.network;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 
 import androidx.annotation.NonNull;
@@ -29,12 +30,14 @@ public class AccessTokenAuthenticator implements Authenticator {
     private final Retrofit mRetrofit;
     private final RedditDataRoomDatabase mRedditDataRoomDatabase;
     private final SharedPreferences mCurrentAccountSharedPreferences;
+    private final Context mContext;
 
     public AccessTokenAuthenticator(Retrofit retrofit, RedditDataRoomDatabase redditDataRoomDatabase,
-                                    SharedPreferences currentAccountSharedPreferences) {
+                                    SharedPreferences currentAccountSharedPreferences, Context context) {
         mRetrofit = retrofit;
         mRedditDataRoomDatabase = redditDataRoomDatabase;
         mCurrentAccountSharedPreferences = currentAccountSharedPreferences;
+        mContext = context;
     }
 
     @Nullable
@@ -77,7 +80,7 @@ public class AccessTokenAuthenticator implements Authenticator {
         params.put(APIUtils.GRANT_TYPE_KEY, APIUtils.GRANT_TYPE_REFRESH_TOKEN);
         params.put(APIUtils.REFRESH_TOKEN_KEY, refreshToken);
 
-        Call<String> accessTokenCall = api.getAccessToken(APIUtils.getHttpBasicAuthHeader(), params);
+        Call<String> accessTokenCall = api.getAccessToken(APIUtils.getHttpBasicAuthHeader(mContext), params);
         try {
             retrofit2.Response<String> response = accessTokenCall.execute();
             if (response.isSuccessful() && response.body() != null) {

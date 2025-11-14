@@ -471,4 +471,5 @@ public class SharedPreferencesUtils {
 
     //Current account
     public static final String APPLICATION_ONLY_ACCESS_TOKEN_LEGACY = "app_only_access_token";
+    public static final String CUSTOM_CLIENT_ID_KEY = "custom_client_id";
 }

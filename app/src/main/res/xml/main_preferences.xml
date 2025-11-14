@@ -108,4 +108,10 @@
         app:title="@string/settings_reddit_user_agreement_title"
         app:bottom="true" />
 
+    <EditTextPreference
+        android:key="custom_client_id"
+        android:title="Custom Client ID"
+        android:summary="Paste your custom client ID here. Leave blank to use the default."
+        android:inputType="text" />
+
 </androidx.preference.PreferenceScreen>

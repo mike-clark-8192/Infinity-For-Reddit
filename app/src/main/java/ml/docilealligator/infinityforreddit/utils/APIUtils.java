@@ -1,6 +1,10 @@
 package ml.docilealligator.infinityforreddit.utils;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.util.Base64;
+
+import androidx.preference.PreferenceManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -119,9 +123,9 @@ public class APIUtils {
     public static final String HOW_YES = "yes";
     public static final String HOW_NO = "no";
 
-    public static Map<String, String> getHttpBasicAuthHeader() {
+    public static Map<String, String> getHttpBasicAuthHeader(Context context) {
         Map<String, String> params = new HashMap<>();
-        String credentials = String.format("%s:%s", APIUtils.CLIENT_ID, "");
+        String credentials = String.format("%s:%s", getClientId(context), "");
         String auth = "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);
         params.put(APIUtils.AUTHORIZATION_KEY, auth);
         return params;
@@ -161,5 +165,11 @@ public class APIUtils {
         params.put(APIUtils.REFERER_KEY, APIUtils.REVEDDIT_REFERER);
         params.put(APIUtils.USER_AGENT_KEY, APIUtils.USER_AGENT);
         return params;
+    }
+
+    public static String getClientId(Context context) {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        String customId = prefs.getString(SharedPreferencesUtils.CUSTOM_CLIENT_ID_KEY, "");
+        return customId.isEmpty() ? CLIENT_ID : customId;
     }
 }
